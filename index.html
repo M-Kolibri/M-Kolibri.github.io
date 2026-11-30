@@ -46,7 +46,8 @@
   <div class="wrap">
     <header>
       <a href="#" class="logo">🐦 m-kolibri</a>
-      <div class="nav">
+           <div class="nav">
+        <a href="https://t.me/meshkolibri" class="pill" target="_blank"><span class="en">✉️ Contact</span><span class="ru">✉️ Напишите мне</span></a>
         <a href="#donate" class="pill"><span class="en">💖 Donate</span><span class="ru">💖 Донат</span></a>
         <button type="button" class="pill" id="langBtn">RU / EN</button>
       </div>
@@ -71,13 +72,13 @@
     <section>
       <h2><span class="en">⚙ Key Features</span><span class="ru">⚙ Ключевые особенности</span></h2>
       <div class="grid en">
-        <div class="card"><h3>📦 "Kolibri-code"</h3><p>3-byte word tokens (2B stem + 1B ending for RU; Base32/36 for EN) to fit ~65 words per LoRa frame.</p></div>
-        <div class="card"><h3>📡 Standard Hardware</h3><p>Connects via BLE to LilyGO T-Beam & Heltec V3 running official Meshtastic firmware (PortNum.PRIVATE_APP).</p></div>
+        <div class="card"><h3>📦 «Колибри-код»</h3><p>3-байтовые индексы слов (2Б основа + 1Б окончание для RU; Base32/36 для EN) — до ~65 слов в пакете LoRa.</p></div>
+        <div class="card"><h3>📡 Standard Hardware</h3><p>Connects via BLE to Heltec T114 and other boards running official Meshtastic firmware (PortNum.PRIVATE_APP) with no custom firmware flashing required.</p></div>
         <div class="card"><h3>🔐 Two-Stage E2EE</h3><p>Native AES-256-CTR in MVP v0.1, plus app-layer Curve25519 + ChaCha20 and SQLCipher in v0.2.</p></div>
       </div>
       <div class="grid ru">
-        <div class="card"><h3>📦 «Колибри-код»</h3><p>3-байтовые индексы слов (2Б основа + 1Б окончание для RU; Base32/36 для EN) — до ~65 слов в пакете LoRa.</p></div>
-        <div class="card"><h3>📡 Обычное железо</h3><p>Подключение по BLE к LilyGO T-Beam и Heltec V3 со стандартной прошивкой Meshtastic (PortNum.PRIVATE_APP).</p></div>
+        <div class="card"><h3>📦 «Колибри-код» (RU)</h3><p>Двухуровневое морфологическое сжатие: 2 байта кодируют основу слова (до 65 536 лемм) и 1 байт — падеж, число или время (256 модификаторов). Получатель собирает точную словоформу по локальному словарю без потери смысла — до ~65 слов в одном пакете LoRa.</p></div>
+        <div class="card"><h3>📡 Обычное железо</h3><p>Подключение по BLE к Heltec T114 и другим платам со стандартной прошивкой Meshtastic через PortNum.PRIVATE_APP без перепрошивки устройства.</p></div>
         <div class="card"><h3>🔐 Шифрование E2EE</h3><p>Штатный AES-256-CTR в MVP v0.1, а также Curve25519 + ChaCha20 и SQLCipher в версии v0.2.</p></div>
       </div>
     </section>
@@ -85,8 +86,19 @@
     <section>
       <h2><span class="en">🗺 Roadmap</span><span class="ru">🗺 Дорожная карта</span></h2>
       <div class="card">
-        <p class="en"><strong>[✓] Phase 1:</strong> Dictionary modeling & Protobuf frame design<br><strong>[→] Phase 2:</strong> Hardware testbench (Heltec V3 / T-Beam) & BLE ↔ LoRa<br><strong>[ ] Phase 3:</strong> MVP v0.1 Kotlin app & APK release<br><strong>[ ] Phase 4:</strong> App-layer E2EE (Curve25519 + ChaCha20) & SQLCipher</p>
-        <p class="ru"><strong>[✓] Фаза 1:</strong> Математическая модель словарей и спецификация фреймов<br><strong>[→] Фаза 2:</strong> Тестовый стенд (Heltec V3 / T-Beam) и проверка BLE ↔ LoRa<br><strong>[ ] Фаза 3:</strong> MVP v0.1 на Kotlin и релиз APK<br><strong>[ ] Фаза 4:</strong> Сквозное шифрование E2EE (Curve25519 + ChaCha20) и SQLCipher</p>
+        <p class="en">
+  <strong>[✓] Phase 1 (Architecture):</strong> Mathematical dictionary modeling (65k stems + 256 inflections), binary frame layout, and Meshtastic Protobuf integration design.<br><br>
+  <strong>[→] Phase 2 (Hardware Testbench):</strong> Setting up a real two-node radio testbed on <strong>Heltec T114</strong> boards and validating reliable packet delivery over BLE ↔ LoRa.<br><br>
+  <strong>[ ] Phase 3 (MVP v0.1):</strong> Building the Kotlin tokenization engine, Android chat UI, and releasing the first public APK with native AES-256-CTR channel encryption.<br><br>
+  <strong>[ ] Phase 4 (Release v0.2):</strong> Implementing app-layer end-to-end encryption (Curve25519 ECDH + ChaCha20), offline QR key exchange, and encrypted local SQLCipher storage.
+</p>
+        <p class="ru">
+  <strong>[✓] Фаза 1 (Архитектура):</strong> Математическое моделирование словарей (65 тыс. основ + 256 окончаний), спецификация бинарных фреймов и дизайн интеграции с Meshtastic Protobuf.<br><br>
+  <strong>[→] Фаза 2 (Тестовый стенд):</strong> Развертывание реального двухстороннего радиостенда на платах <strong>Heltec T114</strong> и отладка стабильной доставки пакетов по связке BLE ↔ LoRa.<br><br>
+  <strong>[ ] Фаза 3 (MVP v0.1):</strong> Разработка движка сжатия на Kotlin, интерфейса Android-чата и выпуск первого публичного APK со штатным шифрованием канала AES-256-CTR.<br><br>
+  <strong>[ ] Фаза 4 (Релиз v0.2):</strong> Внедрение сквозного шифрования E2EE на уровне приложения (Curve25519 ECDH + ChaCha20), офлайн-обмена ключами по QR и зашифрованной базы SQLCipher.
+</p>
+
       </div>
     </section>
     <section id="donate">
