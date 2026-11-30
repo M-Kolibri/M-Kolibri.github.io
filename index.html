@@ -72,7 +72,7 @@
     <section>
       <h2><span class="en">⚙ Key Features</span><span class="ru">⚙ Ключевые особенности</span></h2>
       <div class="grid en">
-        <div class="card"><h3>📦 «Колибри-код»</h3><p>3-байтовые индексы слов (2Б основа + 1Б окончание для RU; Base32/36 для EN) — до ~65 слов в пакете LoRa.</p></div>
+        <div class="card"><h3>📦 "Kolibri-code" (EN)</h3><p>Packs English words into fixed 3-byte tokens using a compact Base32/Base36 dictionary encoding. Supports hundreds of thousands of lemmas with automatic fallback to raw ASCII for rare words and numbers, fitting up to ~65 words per LoRa frame.</p></div>
         <div class="card"><h3>📡 Standard Hardware</h3><p>Connects via BLE to Heltec T114 and other boards running official Meshtastic firmware (PortNum.PRIVATE_APP) with no custom firmware flashing required.</p></div>
         <div class="card"><h3>🔐 Two-Stage E2EE</h3><p>Native AES-256-CTR in MVP v0.1, plus app-layer Curve25519 + ChaCha20 and SQLCipher in v0.2.</p></div>
       </div>
@@ -133,9 +133,12 @@
         </div>
       </div>
     </section>
-
-    <footer>
+      <footer>
       Licensed under <strong>GNU GPLv3</strong> • <a href="#" id="footRepo" target="_blank">GitHub Repository</a>
+      <div style="margin-top: 6px;">
+        <span class="en">Rostov-on-Don, Russia</span>
+        <span class="ru">г. Ростов-на-Дону, Россия</span>
+      </div>
     </footer>
   </div>
 <script>
